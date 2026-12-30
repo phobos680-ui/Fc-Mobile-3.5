@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FC Mobile H2H Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo-192.png">
+<meta name="theme-color" content="#0d2b1f">
+<meta name="claude:search" content="A lifetime head-to-head stats tracker for FC Mobile. Log each match to see the win record, goals scored and conceded charts, top scorer, most assists and most Player of the Match awards. Scoreboard-style football stats app for phones.">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ef;--card:#fff;--ink:#0d2118;--mute:#587064;--line:#d3ded6;--for:#0a8f55;--against:#d1425f;--board:#0d2b1f;--boardink:#f2fff7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07140e;--card:#0f2218;--ink:#e8f6ee;--mute:#8fab9d;--line:#1f3b2c;--for:#35d58a;--against:#ff718b;--board:#123826;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#07140e;--card:#0f2218;--ink:#e8f6ee;--mute:#8fab9d;--line:#1f3b2c;--for:#35d58a;--against:#ff718b;--board:#123826;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Saira,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:14px}
+h1,h2,.num{font-family:'Saira Condensed',system-ui,sans-serif}
+h1{font-size:1.5rem;margin:0 0 10px}h2{font-size:1.25rem;margin:24px 0 8px}
+.board{background:var(--board);color:var(--boardink);border-radius:18px;padding:16px;text-align:center}
+.score{font-size:4.5rem;font-weight:800;line-height:1}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px}.trio b{display:block;font-size:1.7rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;overflow-wrap:anywhere}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:8px}
+input{display:block;width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:600 1rem Saira,system-ui,sans-serif;border:0;border-radius:8px;padding:12px;background:var(--for);color:var(--bg);width:100%}
+button:disabled{opacity:.5}button.del{width:auto;padding:4px 10px;background:none;color:var(--against)}
+svg{width:100%;height:auto;display:block}
+.row{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+small{color:var(--mute)}#msg{color:var(--against);min-height:1.4em}
+button.chip{width:auto;margin:0 6px 6px 0;padding:6px 10px;background:var(--line);color:var(--ink)}
+</style></head><body><main>
+<h1>FC Mobile H2H Tracker</h1>
+<section class="board"><div class="score num" id="score">0 – 0</div><div>Goals scored and conceded</div><div class="trio" id="record"></div></section>
+<small id="where">Loading your matches…</small>
+
+<h2>Career numbers</h2><div class="card" id="deep"></div>
+<h2>Scan a screenshot</h2>
+<div class="card"><label>Full-time or match stats screen<input id="shot" type="file" accept="image/*"></label>
+<small id="status" role="status">Your screenshot stays on this phone.</small>
+<p><small>Tap a form box, then a word below to copy it in. Filling: <b id="target">scorers</b></small></p>
+<div id="chips"></div></div>
+<h2>Log a match</h2>
+<form class="card" id="f">
+<label>Match date (blank = today)<input id="date" type="date"></label>
+<div class="two"><label>Your goals<input id="gf" type="number" inputmode="numeric" min="0" max="50" required></label><label>Opponent’s goals<input id="ga" type="number" inputmode="numeric" min="0" max="50" required></label></div>
+<label>Opponent (optional)<input id="opp" maxlength="30"></label>
+<label>Your scorers, e.g. Mbappé 2, Bellingham<input id="sc" list="players"></label>
+<label>Your assists, same format<input id="as" list="players"></label>
+<label>Player of the Match (if yours)<input id="potm" list="players" maxlength="30"></label>
+<datalist id="players"></datalist>
+<p><button type="button" id="swap">Swap the two scores</button></p>
+<div id="msg" role="alert"></div>
+<button id="save" disabled>Save match</button>
+</form>
+
+<h2>Goals per match</h2><div class="card" id="bars"></div>
+<h2>Goals over your career</h2><div class="card" id="lines"></div>
+<h2>Top scorers</h2><div class="card" id="tg"></div>
+<h2>Most assists</h2><div class="card" id="ta"></div>
+<h2>Most goal contributions</h2><div class="card" id="tc"></div>
+<h2>Most Player of the Match awards</h2><div class="card" id="tp"></div>
+<h2>Against each opponent</h2><div class="card" id="foes"></div>
+<h2>Match history</h2><label>Search opponent or player<input id="find" type="search"></label>
+<div id="hist"></div><button type="button" id="more" hidden>Show all matches</button>
+<h2>Backup</h2><div class="card"><button type="button" id="export">Download backup</button><label>Restore from a backup file<input id="import" type="file" accept=".json,application/json"></label><small id="backup" role="status">Restoring adds to and updates your matches.</small></div>
+</main>
+<script src="app.js"></script><script type="module" src="scanner.js"></script>
+</body></html>

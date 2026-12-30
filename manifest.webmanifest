@@ -1,0 +1,13 @@
+{
+  "name": "FC Mobile H2H Tracker",
+  "short_name": "H2H Tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07140e",
+  "theme_color": "#0d2b1f",
+  "icons": [
+    {"src": "logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
